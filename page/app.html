@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keyhole 引擎</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="tool-left">
+      <span id="state" class="pill">连接中</span>
+      <div class="segs" id="modelSwitch" role="tablist" aria-label="模型版本">
+        <span class="thumb"></span>
+        <button class="opt" type="button" data-model="abliterated" role="tab" aria-selected="false">无审查</button>
+        <button class="opt" type="button" data-model="official" role="tab" aria-selected="false">原版</button>
+      </div>
+      <span id="subtitle" class="model-line">正在读取状态…</span>
+    </div>
+    <div class="tool-right">
+      <span id="updated" class="muted"></span>
+      <button id="toggle" class="pill-btn" type="button">暂停刷新</button>
+      <button id="themeBtn" class="pill-btn" type="button">切换主题</button>
+    </div>
+  </div>
+  <div id="offlineBanner" class="banner" hidden></div>
+  <div id="warnings" class="warnings"></div>
+
+  <section class="led-strip kpi">
+    <div class="blk">
+      <span class="k"><i class="kdot"></i>最近生成速度</span>
+      <span class="v"><span id="lastDecode">--</span><small>tok/s</small></span>
+      <span class="sub" id="lastDecodeFoot">暂无请求</span>
+    </div>
+    <div class="blk">
+      <span class="k"><i class="kdot"></i>预填充速度</span>
+      <span class="v"><span id="lastPrefill">--</span><small>tok/s</small></span>
+      <span class="sub" id="lastPrefillFoot">暂无请求</span>
+    </div>
+    <div class="blk">
+      <span class="k"><i class="kdot"></i>当前状态</span>
+      <span class="v" id="busyState">--</span>
+      <span class="sub" id="busyFoot"></span>
+      <progress id="activeBar" hidden></progress>
+    </div>
+    <div class="blk">
+      <span class="k"><i class="kdot"></i>显存 / GPU</span>
+      <span class="v"><span id="vramUsed">--</span><small>GB / <span id="vramTotal">--</span> GB</small></span>
+      <span class="sub" id="gpuFoot"></span>
+    </div>
+    <div class="blk">
+      <span class="k" id="costLabel" title="按 GPU 功耗估算"><i class="kdot"></i>电费估算</span>
+      <span class="v"><span id="costPerHour">--</span><small>元/时</small></span>
+      <span class="sub" id="costFoot">正在计算…</span>
+    </div>
+  </section>
+
+  <section class="ctx-card" id="ctxCard" aria-live="polite"></section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>当前 / 最近请求</h2>
+        <div id="speedSpark" class="spark" aria-hidden="true"></div>
+      </div>
+      <div id="requestBox"><div class="empty">正在读取请求数据…</div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>引擎与模型</h2></div>
+      <div id="engineBox" class="kv"></div>
+    </section>
+    <section class="panel wide">
+      <div class="panel-head"><h2>最近请求</h2><span class="head-note" id="recentCount">按完成顺序，最新在前</span></div>
+      <div class="tablewrap">
+        <table class="led tight">
+          <thead><tr><th>时间</th><th>模型</th><th>来源</th><th class="n">提示 token</th><th class="n">预填充</th><th class="n">输出</th><th class="n">速度</th><th class="n">电费</th><th>状态</th></tr></thead>
+          <tbody id="recentBody"><tr><td colspan="9" class="empty">暂无记录</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>系统内存</h2></div>
+      <div id="memBox" class="mem-box"></div>
+      <div class="panel-head sub-head log-head">
+        <button id="logToggle" class="log-fold" type="button" aria-expanded="false" aria-controls="logBox">
+          <span class="tw" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
+          <h2>日志</h2>
+          <span class="head-note">最近 30 行</span>
+        </button>
+      </div>
+      <div class="log-box" id="logBox" hidden>
+        <div class="log-bar">
+          <span class="log-file"><i class="log-dot"></i>serve.log</span>
+          <span class="grow"></span>
+          <span class="log-note">只读 · tail</span>
+        </div>
+        <pre class="log" id="logTail">暂无日志</pre>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>启动与缓存详情</h2></div>
+      <div id="startupBox" class="startup-box"></div>
+    </section>
+  </div>
+  <footer>magpie-keyhole · 作者 <a class="foot-link" href="https://github.com/jixishi" target="_blank" rel="noopener noreferrer">JiXieShi</a> · 只读数据 · <span id="footNote">端口 3491</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

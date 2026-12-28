@@ -1,0 +1,64 @@
+{
+  "name": "magpie-keyhole",
+  "version": "0.1.0",
+  "description": "Magpie 的 Keyhole 引擎监控页面：运行状态、上下文窗口、请求速度、显存/内存、电费估算、日志，以及无审查/原版模型切换。",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "page",
+    "README.md"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-page",
+    "magpie-plugin",
+    "keyhole",
+    "inference",
+    "monitor"
+  ],
+  "author": "JiXieShi",
+  "license": "MIT",
+  "homepage": "https://github.com/jixishi/magpie-keyhole#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jixishi/magpie-keyhole.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jixishi/magpie-keyhole/issues"
+  },
+  "engines": {
+    "magpie": ">=0.1.1340"
+  },
+  "magpie": {
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+XG48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPlxuPGNpcmNsZSBjeD0iMzIiIGN5PSIyNiIgcj0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+XG48Y2lyY2xlIGN4PSIzMiIgY3k9IjI2IiByPSI1IiBmaWxsPSIjZjU5ZTBiIi8+XG48cGF0aCBkPSJNMzIgMTR2OE0zMiAzMHY5TTIyIDI2aDZNMzYgMjZoNiIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPlxuPHJlY3QgeD0iMTIiIHk9IjQ2IiB3aWR0aD0iNDAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiMzMzQxNTUiLz5cbjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjI2IiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjMzhiZGY4Ii8+XG48L3N2Zz4=",
+    "page": {
+      "title": "Keyhole",
+      "titles": {
+        "zh": "Keyhole 引擎",
+        "zh-TW": "Keyhole 引擎",
+        "ja": "Keyhole エンジン"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": {
+        "port": 3491,
+        "option": "port"
+      }
+    },
+    "options": {
+      "port": 3491,
+      "keyholeDir": "~/llm/engines/keyhole/0.1.30",
+      "binaryPath": "~/llm/engines/keyhole/0.1.30/keyhole-cli",
+      "modelPath": "~/llm/models/qwen4-35b-a3b/abliterated/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "officialModelPath": "~/llm/models/qwen4-35b-a3b/official/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "logFile": "~/llm/data/keyhole/serve.log",
+      "enginePort": 8080,
+      "ramGb": 16,
+      "electricityPrice": 0.88,
+      "recentLimit": 50
+    },
+    "permissions": []
+  }
+}
