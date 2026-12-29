@@ -1,7 +1,7 @@
 {
   "name": "magpie-keyhole",
-  "version": "0.1.0",
-  "description": "Magpie 的 Keyhole 引擎监控页面：运行状态、上下文窗口、请求速度、显存/内存、电费估算、日志，以及无审查/原版模型切换。",
+  "version": "0.2.0",
+  "description": "Magpie 的 Keyhole 引擎监控页面：运行状态、上下文窗口、请求速度、显存/内存、电费估算、日志、无审查/原版模型切换，以及可配置的启动参数、上下文与内存调优。",
   "type": "module",
   "main": "./index.mjs",
   "files": [
@@ -53,9 +53,16 @@
       "binaryPath": "~/llm/engines/keyhole/0.1.30/keyhole-cli",
       "modelPath": "~/llm/models/qwen4-35b-a3b/abliterated/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
       "officialModelPath": "~/llm/models/qwen4-35b-a3b/official/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "abliteratedModelName": "qwen4-35b-abliterated",
+      "officialModelName": "qwen4-35b-official",
       "logFile": "~/llm/data/keyhole/serve.log",
       "enginePort": 8080,
-      "ramGb": 16,
+      "ctx": 262144,
+      "ramGb": "auto",
+      "parkConversations": 2,
+      "parkGb": "auto",
+      "env": {},
+      "extraArgs": [],
       "electricityPrice": 0.88,
       "recentLimit": 50
     },

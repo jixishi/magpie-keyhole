@@ -727,9 +727,13 @@
       offline.innerHTML = (zh ? "上一次切换失败：" : "Last switch failed: ") + esc(sw.error);
     } else if (state === "offline") {
       offline.hidden = false;
-      var launchBin = (d.config && d.config.binaryPath) || "keyhole-cli";
-      var launchDir = (d.config && d.config.keyholeDir) || "";
-      var launchCmd = (launchDir ? "cd " + launchDir + " && " : "") + launchBin + " serve " + modelName + " --ctx " + Number(ctx || 262144) + " --ram-gb " + ((d.config && d.config.ramGb) || 16);
+      var cfg = d.config || {};
+      var launchBin = cfg.binaryPath || "keyhole-cli";
+      var launchDir = cfg.keyholeDir || "";
+      var launchEnv = [];
+      if (cfg.env && typeof cfg.env === "object") Object.keys(cfg.env).forEach(function (k) { launchEnv.push(k + "=" + cfg.env[k]); });
+      var extraArgs = (cfg.extraArgs || []).map(function (a) { return /\s/.test(a) ? "'" + String(a).replace(/'/g, "'\\''") + "'" : a; }).join(" ");
+      var launchCmd = (launchDir ? "cd " + launchDir + " && " : "") + (launchEnv.length ? launchEnv.join(" ") + " " : "") + launchBin + " serve " + modelName + " --ctx " + Number(cfg.ctx || ctx || 262144) + " --ram-gb " + (cfg.ramGb || 16) + (extraArgs ? " " + extraArgs : "");
       offline.innerHTML = (zh ? "Keyhole 当前没有在运行。可以这样启动：" : "Keyhole is not running. Start it with: ") +
         "<br><code>" + esc(launchCmd) + "</code>";
     } else if (state === "foreign") {
