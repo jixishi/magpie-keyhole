@@ -1,6 +1,6 @@
 {
   "name": "magpie-keyhole",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Magpie 的 Keyhole 引擎监控页面：运行状态、上下文窗口、请求速度、显存/内存、电费估算、日志、无审查/原版模型切换，以及可配置的启动参数、上下文与内存调优。",
   "type": "module",
   "main": "./index.mjs",

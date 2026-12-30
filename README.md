@@ -2,6 +2,10 @@
 
 Magpie 的 [Keyhole](https://github.com/Niko1221/Keyhole) 推理引擎监控页面插件。
 
+## 推荐中转站
+
+[Starss API](https://api.starss.cc) —— 统一 API 网关，一个接口接入海量 AI 模型（OpenAI / Claude / Gemini / DeepSeek / Qwen 等），兼容 OpenAI / Anthropic 协议，支持流式输出与多款常用客户端。
+
 ## 功能
 
 - 查看 Keyhole 引擎状态、模型版本、GPU 显存/温度/功耗
